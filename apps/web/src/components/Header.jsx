@@ -6,6 +6,7 @@ import {
   toggleContrast,
 } from '../features/accessibility/accessibilitySlice'
 import { sections } from '../navigation'
+import AuthControls from './AuthControls'
 
 const hebrewDate = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', {
   weekday: 'long',
@@ -46,10 +47,7 @@ export default function Header() {
                 ניגודיות
               </button>
             </div>
-            <Link to="/login">כניסה</Link>
-            <Link to="/join" className="utility-join">
-              הרשמה
-            </Link>
+            <AuthControls />
           </div>
         </div>
       </div>

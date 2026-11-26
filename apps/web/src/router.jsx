@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import ComingSoonPage from './pages/ComingSoonPage'
 import MagazinePage from './pages/MagazinePage'
 import ArticlePage from './pages/ArticlePage'
+import AuthPage from './pages/AuthPage'
 import { footerLinks, sections } from './navigation'
 
 // Sections with real content. Every other section renders ComingSoonPage.
@@ -22,8 +23,8 @@ export const router = createBrowserRouter([
         element: sectionPages[path] ?? <ComingSoonPage title={label} />,
       })),
       { path: 'magazine/:slug', element: <ArticlePage /> },
-      { path: 'join', element: <ComingSoonPage title="הרשמה" /> },
-      { path: 'login', element: <ComingSoonPage title="כניסה" /> },
+      { path: 'join/*', element: <AuthPage mode="sign-up" /> },
+      { path: 'login/*', element: <AuthPage mode="sign-in" /> },
       { path: 'search', element: <ComingSoonPage title="תוצאות חיפוש" /> },
       { path: '*', element: <ComingSoonPage title="הדף לא נמצא" /> },
     ],

@@ -519,6 +519,21 @@ ul {
   font-size: 2.2rem;
 }
 
+/* Sign-in and sign-up (Clerk) */
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 3rem 4rem;
+  text-align: center;
+}
+.auth-page h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 2.2rem;
+}
+
 /* Magazine */
 .magazine-filters {
   padding-block-start: 2rem;

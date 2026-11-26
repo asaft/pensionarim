@@ -1,0 +1,8 @@
+// Config for sequelize-cli. This file and the files it points to are CommonJS (.cjs)
+// because sequelize-cli loads them with require(), and this package is ESM.
+const path = require('node:path');
+
+module.exports = {
+  config: path.resolve('src/database/sequelize-cli.config.cjs'),
+  'migrations-path': path.resolve('migrations'),
+};
