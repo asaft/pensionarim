@@ -33,6 +33,8 @@ The web app has no linter yet. The server uses oxlint, which you run with `pnpm 
 - **State** (`src/app/store.js`): Redux keeps real app state only. Static content stays out of the store.
   - `accessibility` holds font scale and high contrast. It's saved to `localStorage` by a `store.subscribe` call in `store.js`. `Layout` copies it onto `<html>` as `data-font-scale` and `data-contrast`, and the CSS uses those to change the root font size and the color variables.
   - `shabbat` fetches this week's parasha, candle-lighting and havdalah times for Jerusalem from Hebcal's public API, using `createAsyncThunk`. If the request fails, the widget hides itself.
+- **Server data** (`src/app/api.js`): RTK Query, under `/api`, which Vite proxies to the server. `prepareHeaders` sends the Clerk session token (`window.Clerk.session.getToken()`) as a Bearer token.
+- **Private zone** (`/account`, `src/pages/AccountPage.jsx`, `src/features/me/`): signed-in members only (`RequireAuth`). Members edit their details and add events. On the server, `MeModule` serves `/me` and `/me/events` behind `ClerkAuthGuard`, which needs `CLERK_SECRET_KEY`. It links a `users` row to the Clerk account through `clerk_id`, and stores the event owner in `events.created_by_user_id`.
 - **Content** (`src/content/homeContent.js`): placeholder data for the home page (entry tiles, recommended cards, members online) until there's a backend or CMS.
 - **Styling** (`src/index.css`): one global stylesheet with no CSS framework. Colors are CSS variables on `:root`, and high-contrast mode overrides them. Base sizes are large on purpose for older readers, so use `rem` units so they follow the font-scale setting.
 

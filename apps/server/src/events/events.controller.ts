@@ -9,6 +9,7 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { CreateEventDto } from './dto/create-event.dto.js';
 import { UpdateEventDto } from './dto/update-event.dto.js';
@@ -19,9 +20,10 @@ import { EventsService } from './events.service.js';
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
 
+  // GET /events?type=טיולים lists only events of that type.
   @Get()
-  findAll(): Promise<Event[]> {
-    return this.eventsService.findAll();
+  findAll(@Query('type') type?: string): Promise<Event[]> {
+    return this.eventsService.findAll(type?.trim() || undefined);
   }
 
   @Get(':id')

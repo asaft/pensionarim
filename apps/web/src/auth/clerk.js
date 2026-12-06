@@ -8,6 +8,9 @@ export const authEnabled = Boolean(clerkPublishableKey)
 export const signInPath = '/login'
 export const signUpPath = '/join'
 
+// The private zone (member details and events). Signed-in members only.
+export const accountPath = '/account'
+
 // Matches the site palette and keeps Clerk's sizes in rem so they follow the font-scale setting.
 export const clerkAppearance = {
   variables: {

@@ -2,6 +2,7 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/sequelize';
 import { Test } from '@nestjs/testing';
 import { ForeignKeyConstraintError, ValidationError } from 'sequelize';
+import { EventType } from './event-type.model.js';
 import { Event } from './event.model.js';
 import { EventsService } from './events.service.js';
 
@@ -38,6 +39,17 @@ describe('EventsService', () => {
     });
     // Returns the reloaded event, which includes its type.
     expect(eventModel.findByPk).toHaveBeenCalledWith(5, expect.objectContaining({ include: expect.any(Array) }));
+  });
+
+  it('filters events by type name', async () => {
+    eventModel.findAll.mockResolvedValue([]);
+
+    await service.findAll('טיולים');
+
+    expect(eventModel.findAll).toHaveBeenCalledWith({
+      include: [expect.objectContaining({ model: EventType, where: { name: 'טיולים' }, required: true })],
+      order: [['dateStart', 'ASC']],
+    });
   });
 
   it('updates only the fields sent, and can clear dateEnd', async () => {

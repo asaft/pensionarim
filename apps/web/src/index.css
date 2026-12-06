@@ -162,6 +162,10 @@ ul {
   padding: 0.15rem 0.9rem;
   border-radius: 999px;
 }
+.utility-account {
+  font-weight: 700;
+  color: var(--gold-light);
+}
 :root[data-contrast='high'] .utility-join {
   color: #000;
 }
@@ -532,6 +536,183 @@ ul {
   margin: 0;
   color: var(--navy);
   font-size: 2.2rem;
+}
+
+/* Private zone (האזור האישי) */
+.muted {
+  color: var(--muted);
+}
+.page-status {
+  padding-block: 3rem;
+  text-align: center;
+}
+.account-page {
+  padding-block: 2.5rem 4rem;
+}
+.account-page h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 2.2rem;
+}
+.account-greeting {
+  margin-block: 0.5rem 2rem;
+  font-size: 1.15rem;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-block-end: 2rem;
+}
+.panel h2 {
+  margin-block: 0 1rem;
+  color: var(--navy);
+  font-size: 1.6rem;
+}
+.member-form h3 {
+  margin-block: 1.5rem 1rem;
+  color: var(--navy);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem 1.5rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.field-wide {
+  grid-column: 1 / -1;
+}
+.field label,
+.field legend {
+  font-weight: 700;
+  padding: 0;
+}
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  padding: 0.65rem 0.85rem;
+  border: 2px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  min-height: 3rem;
+}
+.field input[dir='ltr'] {
+  text-align: end;
+}
+.radio-row {
+  display: flex;
+  gap: 1.5rem;
+  min-height: 3rem;
+  align-items: center;
+}
+.radio-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+.radio-row input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  min-height: 0;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+.form-status {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 700;
+}
+.btn {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.btn-outline {
+  background: transparent;
+  border-color: var(--navy);
+  color: var(--navy);
+}
+.alert {
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+  border: 2px solid;
+}
+.alert-error {
+  border-color: #b3261e;
+  background: #fdecea;
+  color: #8c1d18;
+}
+.alert-info {
+  border-color: var(--gold);
+  background: var(--gold-light);
+  color: var(--text);
+}
+:root[data-contrast='high'] .alert {
+  background: #fff;
+  color: #000;
+  border-color: #000;
+}
+.form-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.form-fieldset:disabled {
+  opacity: 0.55;
+}
+.my-events-title,
+.my-notices-title {
+  margin-block: 2rem 1rem;
+  color: var(--navy);
+}
+.my-events {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+.my-event {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.my-event h3,
+.my-event h4 {
+  font-size: 1.15rem;
+  margin-block: 0.4rem;
+  color: var(--navy);
+}
+.field-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.notice-body {
+  white-space: pre-line;
+}
+.my-event p {
+  margin-block: 0.25rem;
 }
 
 /* Magazine */

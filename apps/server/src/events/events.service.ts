@@ -15,8 +15,15 @@ const withType = { include: [{ model: EventType, attributes: ['id', 'name'] }] }
 export class EventsService {
   constructor(@InjectModel(Event) private readonly eventModel: typeof Event) {}
 
-  findAll(): Promise<Event[]> {
-    return this.eventModel.findAll({ ...withType, order: [['dateStart', 'ASC']] });
+  // typeName, when given, keeps only events of that type (e.g. 'טיולים'), matched by exact name.
+  findAll(typeName?: string): Promise<Event[]> {
+    if (!typeName) {
+      return this.eventModel.findAll({ ...withType, order: [['dateStart', 'ASC']] });
+    }
+    return this.eventModel.findAll({
+      include: [{ model: EventType, attributes: ['id', 'name'], where: { name: typeName }, required: true }],
+      order: [['dateStart', 'ASC']],
+    });
   }
 
   async findOne(id: number): Promise<Event> {
@@ -27,10 +34,21 @@ export class EventsService {
     return event;
   }
 
-  async create(dto: CreateEventDto): Promise<Event> {
+  // Events a member added from their private zone, soonest first.
+  findByCreator(userId: number): Promise<Event[]> {
+    return this.eventModel.findAll({
+      ...withType,
+      where: { createdByUserId: userId },
+      order: [['dateStart', 'ASC']],
+    });
+  }
+
+  // createdByUserId is set when a signed-in member adds the event, and left out from the admin.
+  async create(dto: CreateEventDto, createdByUserId?: number): Promise<Event> {
     try {
       // The DTO guarantees the required fields, so the full set is present here.
-      const event = await this.eventModel.create(this.toAttributes(dto) as EventValues);
+      const values = { ...this.toAttributes(dto), ...(createdByUserId && { createdByUserId }) };
+      const event = await this.eventModel.create(values as EventValues);
       return await this.findOne(event.id);
     } catch (error) {
       throw this.mapError(error);

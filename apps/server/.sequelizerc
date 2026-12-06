@@ -5,4 +5,5 @@ const path = require('node:path');
 module.exports = {
   config: path.resolve('src/database/sequelize-cli.config.cjs'),
   'migrations-path': path.resolve('migrations'),
+  'seeders-path': path.resolve('seeders'),
 };

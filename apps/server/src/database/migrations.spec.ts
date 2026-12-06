@@ -4,6 +4,7 @@ import { DataTypes, type ModelAttributeColumnOptions } from 'sequelize';
 import { Sequelize } from 'sequelize-typescript';
 import { EventType } from '../events/event-type.model.js';
 import { Event } from '../events/event.model.js';
+import { Notification } from '../notifications/notification.model.js';
 import { User } from '../users/user.model.js';
 
 // Runs every migration's up() against a fake queryInterface and checks the resulting
@@ -25,7 +26,7 @@ const queryInterface = {
   sequelize: { query: () => undefined },
 };
 
-new Sequelize({ dialect: 'postgres', models: [User, Event, EventType], logging: false });
+new Sequelize({ dialect: 'postgres', models: [User, Event, EventType, Notification], logging: false });
 
 beforeAll(async () => {
   const files = readdirSync(migrationsDir).filter((f) => f.endsWith('.cjs')).sort();
@@ -54,6 +55,7 @@ describe.each([
   ['users', modelAttributes(User)],
   ['events_type', modelAttributes(EventType)],
   ['events', modelAttributes(Event)],
+  ['notifications', modelAttributes(Notification)],
 ])('migration for %s', (tableName, attributes) => {
   it('matches the model columns', () => {
     const migrated = tables[tableName];

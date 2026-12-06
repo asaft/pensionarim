@@ -1,5 +1,6 @@
 import type { CreationOptional, InferAttributes, InferCreationAttributes, NonAttribute } from 'sequelize';
 import { BelongsTo, Column, DataType, ForeignKey, Model, Table } from 'sequelize-typescript';
+import { User } from '../users/user.model.js';
 import { EventType } from './event-type.model.js';
 
 @Table({
@@ -44,4 +45,13 @@ export class Event extends Model<InferAttributes<Event>, InferCreationAttributes
 
   @Column({ type: DataType.STRING(300), allowNull: true })
   declare location: CreationOptional<string | null>;
+
+  // Stored as created_by_user_id. Set for events a member added from their private zone.
+  @ForeignKey(() => User)
+  @Column({ type: DataType.INTEGER, allowNull: true, onDelete: 'SET NULL' })
+  declare createdByUserId: CreationOptional<number | null>;
+
+  // The member who added the event. Loaded only when a query includes it.
+  @BelongsTo(() => User, { foreignKey: 'createdByUserId', onDelete: 'SET NULL' })
+  declare createdBy?: NonAttribute<User | null>;
 }
