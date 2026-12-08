@@ -571,6 +571,51 @@ ul {
   color: var(--navy);
   font-size: 1.6rem;
 }
+/* Private zone side menu: a column of tabs beside the open panel, stacked on narrow screens. */
+.account-layout {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.account-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+.account-tab {
+  font: inherit;
+  font-size: 1.1rem;
+  text-align: start;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-inline-start: 4px solid transparent;
+  border-radius: calc(var(--radius) / 2);
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+.account-tab:hover {
+  background: var(--gold-light);
+}
+.account-tab[aria-selected='true'] {
+  background: var(--navy);
+  border-inline-start-color: var(--gold);
+  color: #fff;
+  font-weight: 700;
+}
+.account-panel {
+  margin-block-end: 0;
+}
+@media (max-width: 760px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+}
 .member-form h3 {
   margin-block: 1.5rem 1rem;
   color: var(--navy);

@@ -13,6 +13,13 @@ import { footerLinks, sections } from './navigation'
 // Sections with real content. Every other section renders ComingSoonPage.
 const sectionPages = {
   magazine: <MagazinePage />,
+  shiurim: (
+    <EventsPage
+      title="שיעורים והרצאות"
+      intro="שיעורי תורה והרצאות לגיל הזהב, בבתי כנסת, במתנ״סים ובקהילות."
+      typeName="שיעורים"
+    />
+  ),
   trips: (
     <EventsPage
       title="טיולים ונופש"
