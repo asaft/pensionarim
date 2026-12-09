@@ -31,12 +31,15 @@ export default function AccountPage() {
     if (focus) tabRefs.current[id]?.focus()
   }
 
-  // Tabs keyboard pattern: arrows move between tabs (vertical menu), Home/End jump to the ends.
+  // Tabs keyboard pattern: arrows move between tabs, Home/End jump to the ends.
+  // The menu is a column on wide screens and a row on phones, so both arrow pairs work (RTL: Left is next).
   function onTabKeyDown(event) {
     const index = tabs.findIndex((t) => t.id === active)
     const next = {
       ArrowDown: (index + 1) % tabs.length,
+      ArrowLeft: (index + 1) % tabs.length,
       ArrowUp: (index - 1 + tabs.length) % tabs.length,
+      ArrowRight: (index - 1 + tabs.length) % tabs.length,
       Home: 0,
       End: tabs.length - 1,
     }[event.key]
@@ -85,7 +88,7 @@ export default function AccountPage() {
         <ErrorMessage error={error} />
       ) : (
         <div className="account-layout">
-          <div className="account-menu" role="tablist" aria-orientation="vertical" aria-label="האזור האישי">
+          <div className="account-menu" role="tablist" aria-label="האזור האישי">
             {tabs.map((tab) => (
               <button
                 key={tab.id}

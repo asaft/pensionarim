@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, NavLink, useNavigate } from 'react-router'
+import { useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import {
   decreaseFont,
   increaseFont,
@@ -19,6 +20,10 @@ export default function Header() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const highContrast = useSelector((state) => state.accessibility.highContrast)
+  // On phones the menu folds behind a button; it closes again whenever the page changes.
+  const { pathname } = useLocation()
+  const [menuOpenOn, setMenuOpenOn] = useState(null)
+  const menuOpen = menuOpenOn === pathname
 
   function handleSearch(event) {
     event.preventDefault()
@@ -64,7 +69,21 @@ export default function Header() {
       </div>
 
       <nav className="main-nav" aria-label="ניווט ראשי">
-        <ul className="container">
+        <div className="container menu-toggle-bar">
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="main-menu"
+            onClick={() => setMenuOpenOn(menuOpen ? null : pathname)}
+          >
+            <span className="menu-toggle-icon" aria-hidden="true">
+              {menuOpen ? '✕' : '☰'}
+            </span>
+            {menuOpen ? 'סגירת התפריט' : 'תפריט'}
+          </button>
+        </div>
+        <ul id="main-menu" className={`container${menuOpen ? ' open' : ''}`}>
           <li>
             <NavLink to="/" end>
               ראשי
