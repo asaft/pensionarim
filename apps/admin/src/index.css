@@ -298,6 +298,57 @@ th {
   color: var(--color-primary-text);
 }
 
+/* Notices waiting for approval */
+.filters,
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filters {
+  margin-block-end: 1rem;
+}
+
+.filters .button[aria-pressed='true'] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.status-message:empty {
+  margin: 0;
+}
+
+.notices {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice {
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.notice h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.notice p {
+  margin-block: 0.35rem 0.75rem;
+}
+
+.notice-body {
+  white-space: pre-line;
+}
+
 /* Single-row forms (add / inline edit) */
 .inline-form {
   display: flex;

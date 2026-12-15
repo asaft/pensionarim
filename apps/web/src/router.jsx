@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import ComingSoonPage from './pages/ComingSoonPage'
 import MagazinePage from './pages/MagazinePage'
 import EventsPage from './pages/EventsPage'
+import BoardPage from './pages/BoardPage'
 import ArticlePage from './pages/ArticlePage'
 import AuthPage from './pages/AuthPage'
 import AccountPage from './pages/AccountPage'
@@ -26,6 +27,12 @@ const sectionPages = {
       intro="טיולים מאורגנים עם כשרות מהודרת, בקצב נוח ובחברה טובה."
       typeName="טיולים"
     />
+  ),
+  // Members only: notices include the author's name.
+  board: (
+    <RequireAuth title="לוח מודעות">
+      <BoardPage />
+    </RequireAuth>
   ),
 }
 

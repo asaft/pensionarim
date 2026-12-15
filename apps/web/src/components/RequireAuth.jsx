@@ -23,13 +23,13 @@ function SignedInOnly({ children }) {
   return children
 }
 
-// Wraps pages only signed-in members may see.
-export default function RequireAuth({ children }) {
+// Wraps pages only signed-in members may see. title names the page when sign-in isn't configured.
+export default function RequireAuth({ title = 'האזור האישי', children }) {
   if (!authEnabled) {
     return (
       <section className="container coming-soon">
-        <h1>האזור האישי</h1>
-        <p>הכניסה לאתר עדיין אינה פעילה, ולכן האזור האישי אינו זמין כרגע.</p>
+        <h1>{title}</h1>
+        <p>הכניסה לאתר עדיין אינה פעילה, ולכן הדף אינו זמין כרגע.</p>
         <Link to="/" className="btn btn-primary">
           חזרה לדף הבית
         </Link>

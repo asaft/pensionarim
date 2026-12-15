@@ -14,7 +14,7 @@ export const api = createApi({
       return headers
     },
   }),
-  tagTypes: ['Me', 'MyEvent', 'MyNotification', 'Event'],
+  tagTypes: ['Me', 'MyEvent', 'MyNotification', 'Notification', 'Event'],
   endpoints: () => ({}),
 })
 

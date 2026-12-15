@@ -1,12 +1,12 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/sequelize';
 import { Test } from '@nestjs/testing';
-import { Notification } from './notification.model.js';
+import { Notification, NotificationStatus } from './notification.model.js';
 import { NotificationsService, todayInIsrael } from './notifications.service.js';
 
 describe('NotificationsService', () => {
   let service: NotificationsService;
-  const notificationModel = { findAll: vi.fn(), create: vi.fn() };
+  const notificationModel = { findAll: vi.fn(), findByPk: vi.fn(), create: vi.fn() };
 
   beforeEach(async () => {
     vi.resetAllMocks();
@@ -36,6 +36,32 @@ describe('NotificationsService', () => {
       { toJSON: () => ({ id: 1, title: 't', user: { id: 3, firstName: 'Rivka', lastName: 'Levi' } }) },
     ]);
     await expect(service.findActive()).resolves.toEqual([{ id: 1, title: 't', author: 'Rivka L.' }]);
+  });
+
+  it('shows members approved notices only', async () => {
+    notificationModel.findAll.mockResolvedValue([]);
+    await service.findActive();
+    expect(notificationModel.findAll).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ status: 'approved' }) }),
+    );
+  });
+
+  it('lists notices in every status for the admin', async () => {
+    notificationModel.findAll.mockResolvedValue([]);
+    await service.findAll();
+    expect(notificationModel.findAll).toHaveBeenCalledWith(expect.not.objectContaining({ where: expect.anything() }));
+  });
+
+  it.each([NotificationStatus.Approved, NotificationStatus.Rejected])('sets the status to %s', async (status) => {
+    const notice = { update: vi.fn().mockResolvedValue({ id: 1, status }) };
+    notificationModel.findByPk.mockResolvedValue(notice);
+    await expect(service.setStatus(1, status)).resolves.toEqual({ id: 1, status });
+    expect(notice.update).toHaveBeenCalledWith({ status });
+  });
+
+  it('throws NotFoundException when setting the status of a missing notice', async () => {
+    notificationModel.findByPk.mockResolvedValue(null);
+    await expect(service.setStatus(99, NotificationStatus.Approved)).rejects.toBeInstanceOf(NotFoundException);
   });
 
   it("formats today's date in Israel", () => {

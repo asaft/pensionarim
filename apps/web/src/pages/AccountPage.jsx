@@ -67,6 +67,7 @@ export default function AccountPage() {
       <>
         <p className="muted">
           הודעות לקהילה, שחברים אחרים באתר יראו. למשל: מחפשים מניין, הזמנה לשמחה או בקשת עזרה.
+          כל הודעה מוצגת בלוח המודעות לאחר אישור מנהל האתר.
         </p>
         <MyNotifications profileSaved={!isNew} />
       </>

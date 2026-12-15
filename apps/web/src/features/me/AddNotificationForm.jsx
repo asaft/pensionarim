@@ -56,7 +56,7 @@ export default function AddNotificationForm({ disabled, onAdded, onChange }) {
               aria-describedby="notice-expires-hint"
             />
             <span id="notice-expires-hint" className="field-hint">
-              בלי תאריך, ההודעה תוצג עד שתוסר.
+              בלי תאריך, ההודעה תוצג מרגע האישור ועד שתוסר.
             </span>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function AddNotificationForm({ disabled, onAdded, onChange }) {
         <ErrorMessage error={error} />
         <div className="form-actions">
           <button type="submit" className="btn btn-primary" disabled={isLoading}>
-            {isLoading ? 'שומר…' : 'פרסום ההודעה'}
+            {isLoading ? 'שומר…' : 'שליחה לאישור'}
           </button>
         </div>
       </fieldset>
