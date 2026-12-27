@@ -3,8 +3,9 @@ import ErrorMessage from '../../components/ErrorMessage'
 import AddressField from './AddressField'
 import { fromLocalInput } from './eventDates'
 import { useAddMyEventMutation } from './meApi'
+import { searchCities, searchStreets } from './streets'
 
-const emptyEvent = { title: '', subtitle: '', typeId: '', dateStart: '', dateEnd: '', location: '', comments: '' }
+const emptyEvent = { title: '', subtitle: '', typeId: '', dateStart: '', dateEnd: '', city: '', street: '', comments: '' }
 
 // Always open in the private zone. `disabled` greys it out until the member's profile is saved.
 export default function AddEventForm({ eventTypes, disabled, onAdded, onChange }) {
@@ -17,9 +18,9 @@ export default function AddEventForm({ eventTypes, disabled, onAdded, onChange }
     setValues((current) => ({ ...current, [name]: value }))
   }
 
-  const handleLocationChange = (location) => {
+  const setAddress = (address) => {
     onChange()
-    setValues((current) => ({ ...current, location }))
+    setValues((current) => ({ ...current, ...address }))
   }
 
   const handleSubmit = async (e) => {
@@ -31,7 +32,8 @@ export default function AddEventForm({ eventTypes, disabled, onAdded, onChange }
         typeId: Number(values.typeId),
         dateStart: fromLocalInput(values.dateStart),
         dateEnd: fromLocalInput(values.dateEnd),
-        location: values.location.trim() || null,
+        city: values.city.trim() || null,
+        street: values.street.trim() || null,
         comments: values.comments.trim() || null,
       }).unwrap()
       onAdded()
@@ -66,13 +68,29 @@ export default function AddEventForm({ eventTypes, disabled, onAdded, onChange }
             </select>
           </div>
           <AddressField
-            id="event-location"
-            label="מקום (לא חובה)"
-            name="location"
-            placeholder="לדוגמה: הרצל 12, ירושלים"
-            value={values.location}
-            onChange={handleLocationChange}
-            maxLength={300}
+            id="event-city"
+            label="עיר (לא חובה)"
+            name="city"
+            placeholder="לדוגמה: ירושלים"
+            value={values.city}
+            onChange={(city) => setAddress({ city })}
+            search={searchCities}
+            onSelect={({ city }) => setAddress({ city })}
+            // A street alone doesn't say where the event is.
+            required={Boolean(values.street.trim())}
+            maxLength={100}
+          />
+          <AddressField
+            id="event-street"
+            label="רחוב ומספר (לא חובה)"
+            name="street"
+            placeholder="לדוגמה: יפו 12"
+            value={values.street}
+            onChange={(street) => setAddress({ street })}
+            search={(text, signal) => searchStreets(text, values.city, signal)}
+            // Also fills in the town, for members who start with the street.
+            onSelect={({ street, city }) => setAddress({ street, city })}
+            maxLength={200}
           />
           <div className="field">
             <label htmlFor="event-start">מתחיל ב־</label>

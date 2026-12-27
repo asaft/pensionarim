@@ -43,8 +43,16 @@ export class Event extends Model<InferAttributes<Event>, InferCreationAttributes
   @Column({ type: DataType.TEXT, allowNull: true })
   declare comments: CreationOptional<string | null>;
 
+  // A venue name. Older events have their whole address here.
   @Column({ type: DataType.STRING(300), allowNull: true })
   declare location: CreationOptional<string | null>;
+
+  @Column({ type: DataType.STRING(100), allowNull: true })
+  declare city: CreationOptional<string | null>;
+
+  // Includes the house number, e.g. 'הרצל 12'.
+  @Column({ type: DataType.STRING(200), allowNull: true })
+  declare street: CreationOptional<string | null>;
 
   // Stored as created_by_user_id. Set for events a member added from their private zone.
   @ForeignKey(() => User)

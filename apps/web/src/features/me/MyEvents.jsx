@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import ErrorMessage from '../../components/ErrorMessage'
+import { formatPlace } from '../events/formatPlace'
 import AddEventForm from './AddEventForm'
 import { formatEventDate } from './eventDates'
 import { useGetEventTypesQuery, useGetMyEventsQuery } from './meApi'
@@ -55,7 +56,7 @@ export default function MyEvents({ profileSaved }) {
                   {event.subtitle && <p>{event.subtitle}</p>}
                   <p className="muted">
                     <time dateTime={event.dateStart}>{formatEventDate(event.dateStart)}</time>
-                    {event.location && ` · ${event.location}`}
+                    {formatPlace(event) && ` · ${formatPlace(event)}`}
                   </p>
                 </li>
               ))}

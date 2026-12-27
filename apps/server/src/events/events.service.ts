@@ -85,6 +85,8 @@ export class EventsService {
       dateEnd: date(dto.dateEnd),
       comments: text(dto.comments),
       location: text(dto.location),
+      city: text(dto.city),
+      street: text(dto.street),
     };
     // Leave out fields the request didn't send, so PATCH only changes what it names.
     return Object.fromEntries(Object.entries(attributes).filter(([, v]) => v !== undefined));

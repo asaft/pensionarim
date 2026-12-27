@@ -41,4 +41,14 @@ export class CreateEventDto {
   @IsString()
   @MaxLength(300)
   location?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  city?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  street?: string | null;
 }

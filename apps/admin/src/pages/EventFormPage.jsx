@@ -12,6 +12,8 @@ const emptyEvent = {
   dateStart: '',
   dateEnd: '',
   location: '',
+  city: '',
+  street: '',
   comments: '',
 }
 
@@ -41,6 +43,8 @@ function EventForm({ event, eventTypes }) {
           dateStart: toLocalInput(event.dateStart),
           dateEnd: toLocalInput(event.dateEnd),
           location: event.location ?? '',
+          city: event.city ?? '',
+          street: event.street ?? '',
           comments: event.comments ?? '',
         }
       : emptyEvent,
@@ -64,6 +68,8 @@ function EventForm({ event, eventTypes }) {
       dateStart: fromLocalInput(values.dateStart),
       dateEnd: fromLocalInput(values.dateEnd),
       location: values.location.trim() || null,
+      city: values.city.trim() || null,
+      street: values.street.trim() || null,
       comments: values.comments.trim() || null,
     }
     try {
@@ -137,8 +143,18 @@ function EventForm({ event, eventTypes }) {
             />
           </label>
         </div>
+        <div className="form-row">
+          <label>
+            עיר <span className="optional">(לא חובה)</span>
+            <input name="city" value={values.city} onChange={handleChange} maxLength={100} />
+          </label>
+          <label>
+            רחוב ומספר <span className="optional">(לא חובה)</span>
+            <input name="street" value={values.street} onChange={handleChange} maxLength={200} />
+          </label>
+        </div>
         <label>
-          מיקום <span className="optional">(לא חובה)</span>
+          שם המקום <span className="optional">(לא חובה)</span>
           <input name="location" value={values.location} onChange={handleChange} maxLength={300} />
         </label>
         <label>

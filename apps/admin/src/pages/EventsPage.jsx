@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useDeleteEventMutation, useGetEventsQuery } from '../features/events/eventsApi'
 import { formatDateTime } from '../features/events/eventDates'
+import { formatPlace } from '../features/events/formatPlace'
 import ErrorMessage from '../components/ErrorMessage'
 
 export default function EventsPage() {
@@ -60,7 +61,7 @@ export default function EventsPage() {
                 <td>{event.type?.name}</td>
                 <td>{formatDateTime(event.dateStart)}</td>
                 <td>{formatDateTime(event.dateEnd)}</td>
-                <td>{event.location}</td>
+                <td>{formatPlace(event)}</td>
                 <td className="actions">
                   {confirmingId === event.id ? (
                     <>

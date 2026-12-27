@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { searchStreets } from './streets'
 
 const TYPING_DELAY = 300
 
-// A text field that suggests streets while typing (the ARIA combobox pattern).
-// Any text is accepted, since a place can also be a hall or a synagogue. If the search fails, it's a plain field.
-export default function AddressField({ id, label, value, onChange, ...inputProps }) {
-  // What to search for. Only typing sets it, so choosing a street doesn't start another search.
+// A text field that suggests towns or streets while typing (the ARIA combobox pattern).
+// search(text, signal) resolves to suggestions with a label. onSelect gets the chosen suggestion.
+// Any text is accepted, since the registry may not have every place. If the search fails, it's a plain field.
+export default function AddressField({ id, label, value, onChange, search, onSelect, ...inputProps }) {
+  // What to search for. Only typing sets it, so choosing a suggestion doesn't start another search.
   const [query, setQuery] = useState('')
   const [suggestions, setSuggestions] = useState([])
   const [active, setActive] = useState(-1)
@@ -21,9 +21,9 @@ export default function AddressField({ id, label, value, onChange, ...inputProps
     const timer = setTimeout(async () => {
       let found = []
       try {
-        found = await searchStreets(query, controller.signal)
+        found = await search(query, controller.signal)
       } catch {
-        // No suggestions; the member can still type the place.
+        // No suggestions; the member can still type the address.
       }
       if (controller.signal.aborted) return
       setSuggestions(found)
@@ -42,7 +42,7 @@ export default function AddressField({ id, label, value, onChange, ...inputProps
   }
 
   function choose(suggestion) {
-    onChange(suggestion)
+    onSelect(suggestion)
     close()
   }
 
@@ -102,14 +102,14 @@ export default function AddressField({ id, label, value, onChange, ...inputProps
       >
         {suggestions.map((suggestion, index) => (
           <li
-            key={suggestion}
+            key={suggestion.label}
             id={optionId(index)}
             role="option"
             aria-selected={index === active}
             className={index === active ? 'active' : undefined}
             onClick={() => choose(suggestion)}
           >
-            {suggestion}
+            {suggestion.label}
           </li>
         ))}
       </ul>

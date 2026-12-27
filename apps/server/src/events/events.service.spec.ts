@@ -28,6 +28,8 @@ describe('EventsService', () => {
       typeId: 2,
       dateStart: '2026-12-01T18:00:00.000Z',
       location: ' בית הכנסת ',
+      city: ' ירושלים ',
+      street: ' ',
     });
 
     expect(eventModel.create).toHaveBeenCalledWith({
@@ -36,6 +38,8 @@ describe('EventsService', () => {
       typeId: 2,
       dateStart: new Date('2026-12-01T18:00:00.000Z'),
       location: 'בית הכנסת',
+      city: 'ירושלים',
+      street: null,
     });
     // Returns the reloaded event, which includes its type.
     expect(eventModel.findByPk).toHaveBeenCalledWith(5, expect.objectContaining({ include: expect.any(Array) }));

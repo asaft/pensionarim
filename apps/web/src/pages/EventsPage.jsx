@@ -1,5 +1,6 @@
 import ErrorMessage from '../components/ErrorMessage'
 import { useGetEventsByTypeQuery } from '../features/events/eventsApi'
+import { formatPlace } from '../features/events/formatPlace'
 import { formatEventDate } from '../features/me/eventDates'
 
 // A section page that lists every event of one type from the server, e.g. the trips page.
@@ -41,7 +42,7 @@ export default function EventsPage({ title, intro, typeName }) {
                       <time dateTime={event.dateEnd}>{formatEventDate(event.dateEnd)}</time>
                     </>
                   )}
-                  {event.location && ` · ${event.location}`}
+                  {formatPlace(event) && ` · ${formatPlace(event)}`}
                 </p>
                 {event.comments && <p className="notice-body">{event.comments}</p>}
               </li>
