@@ -767,6 +767,57 @@ ul {
   margin-block: 0.4rem;
   color: var(--navy);
 }
+.autocomplete {
+  position: relative;
+  flex: 0 1 18rem;
+}
+.autocomplete input {
+  padding-inline-end: 2.5rem;
+}
+.autocomplete-arrow {
+  position: absolute;
+  inset-inline-end: 1rem;
+  bottom: 0.7rem;
+  color: var(--navy);
+  pointer-events: none;
+}
+.autocomplete-list,
+.autocomplete-empty:not(:empty) {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 5;
+  margin: 0.25rem 0 0;
+  background: var(--surface);
+  border: 2px solid var(--navy);
+  border-radius: 0.6rem;
+  box-shadow: var(--shadow);
+}
+.autocomplete-list {
+  max-height: 18rem;
+  overflow-y: auto;
+}
+.autocomplete-empty {
+  position: absolute;
+  margin: 0;
+}
+.autocomplete-empty:not(:empty) {
+  padding: 0.6rem 0.85rem;
+}
+.autocomplete-list li {
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+}
+.autocomplete-list li[aria-selected='true'] {
+  font-weight: 700;
+}
+.autocomplete-list li:hover {
+  background: var(--gold-light);
+}
+.autocomplete-list li.active {
+  background: var(--navy);
+  color: #fff;
+}
 .field-hint {
   color: var(--muted);
   font-size: 0.9rem;

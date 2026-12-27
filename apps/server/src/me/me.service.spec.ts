@@ -2,6 +2,7 @@ import { ConflictException, NotFoundException } from '@nestjs/common';
 import { getModelToken } from '@nestjs/sequelize';
 import { Test } from '@nestjs/testing';
 import { UniqueConstraintError } from 'sequelize';
+import { ClerkUsersService } from '../auth/clerk-users.service.js';
 import { EventsService } from '../events/events.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { Gender, User } from '../users/user.model.js';
@@ -20,15 +21,18 @@ describe('MeService', () => {
   const userModel = { findOne: vi.fn(), create: vi.fn() };
   const eventsService = { create: vi.fn(), findByCreator: vi.fn() };
   const notificationsService = { create: vi.fn(), findByUser: vi.fn() };
+  const clerkUsersService = { getVerifiedEmails: vi.fn() };
 
   beforeEach(async () => {
     vi.resetAllMocks();
+    clerkUsersService.getVerifiedEmails.mockResolvedValue([]);
     const moduleRef = await Test.createTestingModule({
       providers: [
         MeService,
         { provide: getModelToken(User), useValue: userModel },
         { provide: EventsService, useValue: eventsService },
         { provide: NotificationsService, useValue: notificationsService },
+        { provide: ClerkUsersService, useValue: clerkUsersService },
       ],
     }).compile();
     service = moduleRef.get(MeService);
@@ -38,6 +42,20 @@ describe('MeService', () => {
     userModel.findOne.mockResolvedValue(null);
     await expect(service.getProfile('user_1')).rejects.toBeInstanceOf(NotFoundException);
     expect(userModel.findOne).toHaveBeenCalledWith({ where: { clerkId: 'user_1' } });
+  });
+
+  it('links an existing profile to a new login with the same verified email', async () => {
+    const member = { id: 3, update: vi.fn().mockResolvedValue({ id: 3, clerkId: 'user_2' }) };
+    userModel.findOne.mockResolvedValueOnce(null).mockResolvedValueOnce(member);
+    clerkUsersService.getVerifiedEmails.mockResolvedValue(['rivka@example.com']);
+    await expect(service.getProfile('user_2')).resolves.toEqual({ id: 3, clerkId: 'user_2' });
+    expect(member.update).toHaveBeenCalledWith({ clerkId: 'user_2' });
+  });
+
+  it('does not look for a profile by email when none is verified', async () => {
+    userModel.findOne.mockResolvedValue(null);
+    await expect(service.getProfile('user_2')).rejects.toBeInstanceOf(NotFoundException);
+    expect(userModel.findOne).toHaveBeenCalledTimes(1);
   });
 
   it('creates the profile on first save, linked to the Clerk id', async () => {

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import ErrorMessage from '../../components/ErrorMessage'
 import AddEventForm from './AddEventForm'
 import { formatEventDate } from './eventDates'
@@ -16,7 +17,7 @@ export default function MyEvents({ profileSaved }) {
   return (
     <>
       {!profileSaved && (
-        <p className="alert alert-info">כדי להוסיף אירוע, מלאו קודם את הפרטים שלכם למעלה ושמרו.</p>
+        <p className="alert alert-info">כדי להוסיף אירוע, מלאו ושמרו קודם את <Link to="/account">הפרטים האישיים</Link> שלכם.</p>
       )}
       {typesError ? (
         <ErrorMessage error={typesError} />

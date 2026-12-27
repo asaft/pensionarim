@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ErrorMessage from '../../components/ErrorMessage'
+import AddressField from './AddressField'
 import { fromLocalInput } from './eventDates'
 import { useAddMyEventMutation } from './meApi'
 
@@ -14,6 +15,11 @@ export default function AddEventForm({ eventTypes, disabled, onAdded, onChange }
     const { name, value } = e.target
     onChange()
     setValues((current) => ({ ...current, [name]: value }))
+  }
+
+  const handleLocationChange = (location) => {
+    onChange()
+    setValues((current) => ({ ...current, location }))
   }
 
   const handleSubmit = async (e) => {
@@ -59,10 +65,15 @@ export default function AddEventForm({ eventTypes, disabled, onAdded, onChange }
               ))}
             </select>
           </div>
-          <div className="field">
-            <label htmlFor="event-location">מקום (לא חובה)</label>
-            <input id="event-location" name="location" value={values.location} onChange={handleChange} maxLength={300} />
-          </div>
+          <AddressField
+            id="event-location"
+            label="מקום (לא חובה)"
+            name="location"
+            placeholder="לדוגמה: הרצל 12, ירושלים"
+            value={values.location}
+            onChange={handleLocationChange}
+            maxLength={300}
+          />
           <div className="field">
             <label htmlFor="event-start">מתחיל ב־</label>
             <input id="event-start" name="dateStart" type="datetime-local" value={values.dateStart} onChange={handleChange} required />

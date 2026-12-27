@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import ErrorMessage from '../../components/ErrorMessage'
 import AddNotificationForm from './AddNotificationForm'
 import { useGetMyNotificationsQuery } from './meApi'
@@ -28,7 +29,7 @@ export default function MyNotifications({ profileSaved }) {
   return (
     <>
       {!profileSaved && (
-        <p className="alert alert-info">כדי לפרסם הודעה, מלאו קודם את הפרטים שלכם למעלה ושמרו.</p>
+        <p className="alert alert-info">כדי לפרסם הודעה, מלאו ושמרו קודם את <Link to="/account">הפרטים האישיים</Link> שלכם.</p>
       )}
       <AddNotificationForm
         key={formKey}
